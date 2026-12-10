@@ -78,8 +78,8 @@ WORKDIR /var/www/wp-content
 RUN chown -R nobody:nobody /var/www
 
 # WordPress
-ENV WORDPRESS_VERSION=7.1.5
-ENV WORDPRESS_SHA1=f79cd80a8f8152edd88ef9be859ae765f2ec6c36
+ENV WORDPRESS_VERSION=7.2
+ENV WORDPRESS_SHA1=c637150bf7f49be7027514ba96cc3ff5389caf40
 
 RUN mkdir -p /usr/src
 
@@ -91,7 +91,7 @@ RUN curl -o wordpress.tar.gz -SL https://wordpress.org/wordpress-${WORDPRESS_VER
   && chown -R nobody:nobody /usr/src/wordpress
 
 # Add SQLite DB plugin
-RUN curl -o sqlite.zip -SL https://downloads.wordpress.org/plugin/sqlite-database-integration.3.1.3.zip \
+RUN curl -o sqlite.zip -SL https://downloads.wordpress.org/plugin/sqlite-database-integration.3.2.1.zip \
   && unzip sqlite.zip -d /usr/src/wordpress/wp-content/plugins \
   && cp /usr/src/wordpress/wp-content/plugins/sqlite-database-integration/db.copy /usr/src/wordpress/wp-content/db.php \
   && rm sqlite.zip \
@@ -101,7 +101,7 @@ RUN curl -o sqlite.zip -SL https://downloads.wordpress.org/plugin/sqlite-databas
 # Add atec Cache APCu plugin and install its persistent object cache drop-in.
 # The plugin normally builds wp-content/object-cache.php when the object cache is enabled in its settings;
 # the same thing is done here at build time (driver inserted into the drop-in template, as the plugin does).
-RUN curl -o atec-cache-apcu.zip -SL https://downloads.wordpress.org/plugin/atec-cache-apcu.2.3.79.zip \
+RUN curl -o atec-cache-apcu.zip -SL https://downloads.wordpress.org/plugin/atec-cache-apcu.2.3.83.zip \
   && unzip atec-cache-apcu.zip -d /usr/src/wordpress/wp-content/plugins \
   && rm atec-cache-apcu.zip \
   && php85 -r '$d = "/usr/src/wordpress/wp-content/plugins/atec-cache-apcu/install/"; \
